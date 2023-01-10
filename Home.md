@@ -7,23 +7,25 @@ Pythonのコーディング・スタイルとは異なりますが，変数は�
   
 ## 使う型はimportしておく
 　例えば8ビットの変数を使いたい場合，次のようにimportしておきます．  
-from polyphony.typing import  bit8  
+`from polyphony.typing import  bit8`
   
 ## 変数宣言の文
 　次のように宣言します．  
-blink_time:bit8
+`blink_time:bit8`
 　宣言と当時に，初期値を代入できます．  
-blink_time:bit8 = 0
+`blink_time:bit8 = 0`
   
 ## 変数はオーバーフローすると0になる
 　8ビットで表現できる最大値は255です．従って8ビットの変数blink_timeが255の時にインクリメントすると，その値は0になります．  
 　次のコードは，ループするごとにblink_timeをインクリメントしています．blink_timeが0になったときLEDの点灯状態を変更しています．このようにblink_timeの値は循環するので，ループ256回ごとにif文の条件がTrueとなります．  
   
+```
 while is_worker_running():
   blink_time:bit8 = 0
   blink_time += 1
   if(blink_time == 0):
     self.LED += 1
+```
   
 　回路の記述では意図的に，このような変数の使い方を頻繁に行います．Polyphonyでは，各ビットの型が用意されています．例えば，5ビットの変数を使えば32ごとに循環するような使い方ができます．  
   
