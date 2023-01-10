@@ -2,4 +2,4 @@
 
 　高位合成でFPGAを使う場合，登場する要素が多いため最初は全体像を把握するのが難しいと思います．
 
-![](doc/polyphony_lchika.pdf)
+![](doc/polyphony_lchika.png)
