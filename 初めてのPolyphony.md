@@ -7,6 +7,7 @@
 
 
 
+```Lchika.py
 from polyphony import module,   is_worker_running
 from polyphony import Port
 from polyphony import bit, bit32
@@ -28,10 +29,11 @@ class Lchika:
           self.onBoardLED1.wr(1)
         else:
           self.onBoardLED1.wr(0)
+```
 
-
-
-
+  
+  
+```top.sv
 module top(
   input wire clk,
   output wire led1
@@ -43,14 +45,15 @@ module top(
   );
 
 endmodule
+```
 
 
-
-
+  
+```top.cst
 IO_LOC "clk" 52;
 IO_PORT "clk" IO_TYPE=LVCMOS18 PULL_MODE=UP;
 
 IO_LOC "led1" 10;
 IO_PORT "led1" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8;
-
-
+```
+  
