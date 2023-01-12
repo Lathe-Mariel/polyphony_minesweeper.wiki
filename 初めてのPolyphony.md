@@ -47,7 +47,9 @@ module top(
 
 endmodule
 ```
-
+  
+![](https://github.com/Lathe-Mariel/polyphony_minesweeper/blob/main/doc/polyphony2.png)
+  
 
   
 ```top.cst
