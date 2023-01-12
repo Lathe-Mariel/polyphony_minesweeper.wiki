@@ -11,7 +11,9 @@
 　PythonソースコードをPolyphonyでコンパイル（高位合成）すると，ファイル名に `_m` というポストフィックスが付いたVerilogファイルが生成されます．  
 これが高位合成の成果物です（正確にはもう1つ生成されるファイルがある）．  
   
-#### Pythonで記述した回路（これを高位合成によってVerilogにコンパイルする）
+#### Pythonで記述した回路
+（これを高位合成によってVerilogにコンパイルする）  
+  
 ```Lchika.py
 from polyphony import module,   is_worker_running
 from polyphony import Port
@@ -42,7 +44,9 @@ class Lchika:
 　それらを，高位合成によって生成したモジュールと組み合わせてFPGAデザインを行うこともできます．  
   
   
-#### SystemVerilogで記述するtopモジュール（中で高位合成で生成したLchika_m.vをインスタンス化している）  
+#### SystemVerilogで記述するtopモジュール
+（中で高位合成で生成したLchika_m.vをインスタンス化している）  
+  
 ```top.sv
 module top(
   input wire clk,
