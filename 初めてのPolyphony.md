@@ -11,6 +11,7 @@
 　PythonソースコードをPolyphonyでコンパイル（高位合成）すると，ファイル名に `_m` というポストフィックスが付いたVerilogファイルが生成されます．  
 これが高位合成の成果物です（正確にはもう1つ生成されるファイルがある）．  
   
+#### Pythonで記述した回路（これを高位合成によってVerilogにコンパイルする）
 ```Lchika.py
 from polyphony import module,   is_worker_running
 from polyphony import Port
@@ -36,10 +37,12 @@ class Lchika:
 ```
 
   
-　SystemVerilog（あるいはVerilog）で記述するtopモジュールで行うのは，基本的には配線の結合のみです．
+　SystemVerilog（あるいはVerilog）で記述するtopモジュールで行うのは，基本的には配線の結合のみです．  
 　しかし，SystemVerilogファイルに，HDL記述でモジュールを作ったり，ベンダ提供のIPを使ったりすることもできます．  
-　それらを，高位合成によって生成したモジュールと組み合わせてFPGAデザインを行うことができます．  
+　それらを，高位合成によって生成したモジュールと組み合わせてFPGAデザインを行うこともできます．  
   
+  
+#### SystemVerilogで記述するtopモジュール（中で高位合成で生成したLchika_m.vをインスタンス化している）  
 ```top.sv
 module top(
   input wire clk,
@@ -63,6 +66,8 @@ endmodule
 　`SystemVerilog記述内の信号線（wireやreg，logic）`　と　`FPGAチップの物理的なピン`　との対応付けは，物理制約ファイルに記述する（GUIによる設定ツールもある）．  
 　`FPGAチップの物理的なピン`（例えばPin52）　と　Tang Nano 9Kボード上の水晶振動子　との接続は物理的な配線（基板上のパターン）です．ボードメーカ提供のSchematicsで確認してください．
   
+  
+#### 物理制約ファイル  
 ```top.cst
 IO_LOC "clk" 52;
 IO_PORT "clk" IO_TYPE=LVCMOS18 PULL_MODE=UP;
