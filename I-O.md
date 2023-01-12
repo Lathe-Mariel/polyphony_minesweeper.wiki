@@ -1,8 +1,10 @@
 # I/O
 
 ## まずはimport
-
-
+```
+from polyphony.io import Port
+```
+  
 ## I/Oポートはクラス変数として宣言しておく
 　基本的な使い方を次に示します．
 
