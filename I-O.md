@@ -44,10 +44,33 @@ self.led = 1                      # クラス変数へは代入できないの�
 
 ```
   
-### 出力ポート（OUT）への書き込み
-  
+### 出力ポート（OUT）へbit8（1バイト）の書き込み
+　マトリクスLEDのダイナミック点灯を例に，1バイトを出力するプログラムを次に示します．  
   
 ```
+from polyphony import module, is_worker_running
+from polyphony.io import Port
+from polyphony.typing import bit, bit8
 
+@module
+class Plural:
+
+    def __init__(self):
+        self.col = Port(bit8, 'out')    # top.svと接続する8ビットの配線
+        self.append_worker(self.main)
+
+    def main(self):
+        frameBuffer:List[bit] =[0,1,1,1,1,1,0,0,
+                                0,1,0,0,0,0,1,0,
+                                0,1,0,0,0,0,1,0,
+                                0,1,0,0,0,0,1,0,
+                                0,1,1,1,1,1,0,0,
+                                0,1,0,0,0,0,0,0,
+                                0,1,0,0,0,0,0,0,
+                                0,1,0,0,0,0,0,0]
+
+#MatrixLED Driver
+            for i in range(8):                 # 8行繰り返す
+                self.col.wr(frameBuffer[i])    # 8ビットの書き込み
 ```
   
