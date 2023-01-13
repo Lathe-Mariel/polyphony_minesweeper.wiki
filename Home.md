@@ -1,1 +1,7 @@
-Welcome to the polyphony_minesweeper wiki!
+## ターゲットボード
+実機で動作を試すためのターゲットFPGAボードとして，Tang Nano 9K(Sipeed)を利用します．  
+このホビー用FPGAボードはGowinのFPGAチップを搭載しています．  
+
+## 開発ソフトウェア
+　Gowin EDAはEducation版は無償で利用できるので，PCにインストールしてください．ちなみに，Standard版を使用するにはライセンスが必要ですが，ライセンスも無償で取得できます）
+
