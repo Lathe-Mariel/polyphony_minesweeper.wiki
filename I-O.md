@@ -64,9 +64,9 @@ class Plural:
         frameBuffer:List[bit8] =[0x00,0xFF,0x11,0x11,0x11,0x11,0x0E,0x00]
 
 #MatrixLED Driver
-            for i in range(8):                 # 8行繰り返す
-                self.row.wr(i)
-                self.col.wr(frameBuffer[i])    # 8ビットの書き込み
+    for i in range(8):                 # 8行繰り返す
+        self.row.wr(i)
+        self.col.wr(frameBuffer[i])    # 8ビットの書き込み
 ```
   
   
