@@ -1,7 +1,7 @@
 # クロック Clock
   
 高位合成はクロック単位の処理を記述するのは苦手です．  
-そこで，1秒を生成するロジックはSystemVerilogで記述し，1秒を刻むクロックを作ります．  
+そこで，1秒を生成するロジックはSystemVerilogで記述し，top.svの中で1秒を刻むクロックを作ります．  
 Python上に記述するクラス（モジュール）へ，そのクロックを入力することで，Python上で1秒ごとにトグルする信号を得ます．  
   
 ![](https://github.com/Lathe-Mariel/polyphony_minesweeper/blob/main/doc/polyphony_clock.png)
