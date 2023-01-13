@@ -10,10 +10,10 @@ SystemVerilog記述を次に示します．
 
 module top (
   input  wire clk,
-  output wire boardLED1,    # TangNano9KのオンボードLED
+  output wire boardLED1,            # TangNano9KのオンボードLED
 );
 
-  logic       oneSecondClk;    # 1秒おきにトグルする
+  logic       oneSecondClk;         # 1秒おきにトグルする
   logic       oneSecondOverflow;    # 1秒を作るためのカウンタ
 
   oneSecondTimer_m inst (
@@ -24,18 +24,18 @@ module top (
   );
 
   timer #(
-    .COUNT_MAX(27000000)          # TangNano9Kには27MHzの水晶振動子が搭載されている
+    .COUNT_MAX(27000000)             # TangNano9Kには27MHzの水晶振動子が搭載されている
   ) inst_1 (
-    .clk (clk),                   # システムクロック（TangNano9Kでは27MHzでトグルしている）
-    .overflow(oneSecondOverflow)  # 1秒ごとにトグルさせる信号
+    .clk (clk),                      # システムクロック（TangNano9Kでは27MHzでトグルしている）
+    .overflow(oneSecondOverflow)     # 1秒ごとにトグルさせる信号
   );
 endmodule
 
-module timer #(        # Timerモジュール 任意のクロック数で信号(overflow)をトグルさせる
-  parameter COUNT_MAX = 27000000    # デフォルト値
+module timer #(                      # Timerモジュール 任意のクロック数で信号(overflow)をトグルさせる
+  parameter COUNT_MAX = 27000000     # デフォルト値
 ) (
-  input  wire  clk,        # カウントに使用するクロック
-  output logic overflow    # カウントアップ時にトグルさせる信号
+  input  wire  clk,                  # カウントに使用するクロック
+  output logic overflow              # カウントアップ時にトグルさせる信号
 );
 
   logic [31:0] counter = 'd0;
@@ -67,7 +67,7 @@ from polyphony.typing import bit, bit8
 class oneSecondTimer:
 
   def __init__(self):
-    self.boardLED1 = Port(bit, 'out')    #onboard LED on TangNano9K
+    self.boardLED1 = Port(bit, 'out')       #onboard LED on TangNano9K
     self.oneSecondClk = Port(bool, 'in')    # SystemVerilogで作った1秒トグル信号を入力する
 
     self.append_worker(self.main)
