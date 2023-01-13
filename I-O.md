@@ -84,7 +84,6 @@ module top (
   logic [7:0] row, col;
   assign cathode = col;
   assign anode = ~row;
-  assign io86 = sw1;
 
   LEDMatrixAB_m inst (
     .clk(clk),
