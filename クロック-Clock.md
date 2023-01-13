@@ -83,3 +83,7 @@ m = oneSecondTimer()
 ```
   
   
+この様にPythonが得意な処理はPython側に記述し，HDLが得意な処理はHDL（SystemVerilo/Verilog）側で担当することで，効率よく回路を記述できます．  
+2つを同時に考える必要があるので，慣れるまでは少し複雑に感じるかもしれません．  
+  
+  
