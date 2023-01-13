@@ -45,7 +45,7 @@ self.led = 1                      # クラス変数へは代入できないの�
 ```
   
 ### 出力ポート（OUT）へbit8（1バイト）の書き込み
-　マトリクスLEDのダイナミック点灯を例に，1バイトを出力するプログラムを次に示します．  
+　マトリクスLEDのダイナミック点灯を例に，1バイトを出力するプログラムの抜粋を次に示します．  
   
 ```plural.py
 from polyphony import module, is_worker_running
@@ -61,14 +61,7 @@ class Plural:
         self.append_worker(self.main)
 
     def main(self):
-        frameBuffer:List[bit] =[0,1,1,1,1,1,0,0,
-                                0,1,0,0,0,0,1,0,
-                                0,1,0,0,0,0,1,0,
-                                0,1,0,0,0,0,1,0,
-                                0,1,1,1,1,1,0,0,
-                                0,1,0,0,0,0,0,0,
-                                0,1,0,0,0,0,0,0,
-                                0,1,0,0,0,0,0,0]
+        frameBuffer:List[bit8] =[0x00,0xFF,0x11,0x11,0x11,0x11,0x0E,0x00]
 
 #MatrixLED Driver
             for i in range(8):                 # 8行繰り返す
