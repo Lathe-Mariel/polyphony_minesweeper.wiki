@@ -54,3 +54,32 @@ endmodule
 `default_nettype wire
 ```
   
+  
+Pythonで記述する回路は，1秒ごとにトグルする信号を読み取り，それに応じてオンボードLEDの点灯状態を変化させるだけのものです．
+コードを次に示します．
+  
+```oneSecondTimer.py
+from polyphony import module, is_worker_running
+from polyphony.io import Port
+from polyphony.typing import bit, bit8
+
+@module
+class oneSecondTimer:
+
+  def __init__(self):
+    self.boardLED1 = Port(bit, 'out')    #onboard LED on TangNano9K
+    self.oneSecondClk = Port(bool, 'in')    # SystemVerilogで作った1秒トグル信号を入力する
+
+    self.append_worker(self.main)
+
+  def main(self):
+    while is_worker_running():
+      if(self.oneSecondClk == 1):
+        self.boardLED1.wr(1)
+      else:
+        self.boardLED1.wr(0)
+
+m = oneSecondTimer()
+```
+  
+  
