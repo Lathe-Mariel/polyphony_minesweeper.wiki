@@ -27,7 +27,9 @@ module top (
     .oneSecondClk(oneSecondClk),
   );
 
-  assign oneSecondClk = oneSecondOverflow;
+  always@(posedge oneSecondOverflow)begin
+    oneSecondClk <= oneSecondClk + 1'b1;
+  end
 
   timer #(
     .COUNT_MAX(27000000)             # TangNano9Kには27MHzの水晶振動子が搭載されている
