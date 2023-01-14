@@ -18,7 +18,7 @@ module top (
 );
 
   logic       oneSecondClk;         # 1秒おきにトグルする
-  logic       oneSecondOverflow;    # 1秒を作るためのカウンタ
+  logic       oneSecondOverflow;    # 1秒ごとにワンショットのパルスを得る
 
   oneSecondTimer_m inst (
     .clk(clk),
@@ -27,7 +27,7 @@ module top (
     .oneSecondClk(oneSecondClk),
   );
 
-  always@(posedge oneSecondOverflow)begin
+  always@(posedge oneSecondOverflow)begin     //ワンショットのパルスを元に1秒ごとにトグルする信号を生成
     oneSecondClk <= oneSecondClk + 1'b1;
   end
 
@@ -43,7 +43,7 @@ module timer #(                      # Timerモジュール 任意のクロッ�
   parameter COUNT_MAX = 27000000     # デフォルト値
 ) (
   input  wire  clk,                  # カウントに使用するクロック
-  output logic overflow              # カウントアップ時にトグルさせる信号
+  output logic overflow              # カウントアップ時にワンショットのパルスを生成
 );
 
   logic [31:0] counter = 'd0;
