@@ -6,7 +6,7 @@ Python上に記述するクラス（モジュール）へ，そのクロック�
   
 ![](https://github.com/Lathe-Mariel/polyphony_minesweeper/blob/main/doc/polyphony_clock.png)
   
-SystemVerilog記述を次に示します．  
+SystemVerilog記述を次に示します(top.sv)．  
   
   
 ```top.sv
